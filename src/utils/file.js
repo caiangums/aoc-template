@@ -10,6 +10,8 @@ export const readFile = (relativePath) => {
   try {
     return fs.readFileSync(filePath, 'utf8')
   } catch (err) {
-    throw new Error(`readFile() - file path: ${filePath}\n  ${err}`)
+    throw new Error(`readFile() - file path: ${filePath}\n  ${err}`, {
+      cause: err,
+    })
   }
 }
